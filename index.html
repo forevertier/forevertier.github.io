@@ -140,6 +140,10 @@ th{color:var(--mut);font-weight:600}
 .band td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}
 .band .scroll{overflow:visible}
 }
+.din{white-space:nowrap}
+.mo{display:inline-block;width:.72em;height:.72em;border-radius:50%;margin:0 .1em 0 .18em;vertical-align:-.02em;box-shadow:inset 0 -.08em .1em #0006,0 0 0 1px #0005}
+.mo.g{background:radial-gradient(circle at 35% 30%,#fff6c0,#f2c94c 45%,#a8740f)}
+.mo.s{background:radial-gradient(circle at 35% 30%,#ffffff,#c8ccd4 45%,#6f7682)}
 </style>
 </head>
 <body>
@@ -227,7 +231,8 @@ const R = k => { const m = /^T([05]):(.+)$/.exec(k); if (!m) return k; const C =
 const its = s => (s.i || []).map(([k, n, t]) => [R(k), n, t]);
 const tx = s => String(s).replace(/\{npcN\}/g, NPC[fac][0]).replace(/\{npc\}/g, NPC[fac][1]);
 const pr = it => (CASA().items[it.id] || [0])[0];
-const oro = c => { c = Math.round(c); const o = Math.floor(c / 10000), p = Math.floor(c % 10000 / 100); return o ? (o >= 100 || !p ? `${o.toLocaleString("es-ES")} o` : `${o} o ${p} p`) : `${p || 1} p`; };
+const MO = { g: "oro", s: "plata" }, mo = k => `<i class="mo ${k}" role="img" aria-label="${MO[k]}"></i>`;
+const oro = c => { c = Math.round(c); const o = Math.floor(c / 10000), p = Math.floor(c % 10000 / 100); return `<span class="din">${o ? (o >= 100 || !p ? `${o.toLocaleString("es-ES")}${mo("g")}` : `${o}${mo("g")} ${p}${mo("s")}`) : `${p || 1}${mo("s")}`}</span>`; };
 const coste = ([k, n, t]) => (t === "buy" || t === "t0") ? pr(ITEMS[k]) * n : 0;
 let done = new Set(), hide = false;
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) { done = new Set(s.done); hide = !!s.hide; if (CLASES[s.cls]) cls = s.cls; role = s.role || 0; if (s.fac === "h") fac = "h"; modo = REINOS[s.modo] ? s.modo : 0; ag = !!s.ag; } } catch (e) {}
@@ -259,7 +264,7 @@ function render() {
   const c = cur();
   document.getElementById("fStep").textContent = c ? `${c} / 29` : "Hecho";
   const gold = STEPS.filter(s => !done.has(s.n)).reduce((a, s) => a + (s.gold || 0), 0);
-  document.getElementById("fGold").textContent = `${gold} o`;
+  document.getElementById("fGold").innerHTML = oro(gold * 10000);
   let pcs = 0; for (const [n, , , sw] of STAGES) if (done.has(n)) pcs += sw.length;
   document.getElementById("fPieces").textContent = `${pcs} / 8`;
   document.getElementById("route").innerHTML = STEPS.map(s => `<i class="${done.has(s.n) ? "d" : ""} ${s.n === c ? "c" : ""} ${s.turn ? "t" : ""}" title="${s.n}. ${esc(tx(s.q))}" data-go="${s.n}"></i>`).join("");
@@ -276,7 +281,7 @@ function render() {
   let ah = 0;
   const grp = (t, h) => { const r = Object.entries(need).filter(([k]) => k.startsWith(t + "|")); if (!r.length) return ""; let sub = 0; const rows = r.map(([k, n]) => { const id = k.split("|")[1], it = ITEMS[id]; if (pr(it)) sub += pr(it) * n; return `<div class="row">${ic(id)}<span>${esc(it.es)}</span><span class="q">${n}</span>${pr(it) ? `<span class="pz">${oro(pr(it) * n)}</span>` : `<span class="pz no">${t === "t0" && !it.boe ? "no se vende" : "sin precio"}</span>`}</div>`; }).join(""); if (t !== "farm") ah += sub; return `<p style="margin:12px 0 6px;color:var(--ink);font-weight:600">${h}</p><div class="list">${rows}</div>${sub ? `<div class="tot"><span>${t === "farm" ? "Si lo compraras" : "Subtotal"}</span><span class="gold">${oro(sub)}</span></div>` : ""}`; };
   const out = grp("buy", "Mejor comprarlo en la subasta") + grp("farm", "Farmear") + grp("t0", "Piezas de T0 que tienes que llevar");
-  document.getElementById("fAh").textContent = Math.round(ah / 10000).toLocaleString("es-ES") + " o";
+  document.getElementById("fAh").innerHTML = oro(Math.round(ah / 10000) * 10000);
   document.getElementById("need").innerHTML = (out || '<div class="empty">No te falta nada.</div>') + (gold ? `<p style="margin:12px 0 0">Y <span class="gold">${gold} de oro</span> en misiones y el brasero.</p>` : "");
 }
 document.getElementById("steps").addEventListener("change", e => { const n = +e.target.dataset.n; if (!n) return; e.target.checked ? done.add(n) : done.delete(n); save(); render(); });
