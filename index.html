@@ -38,12 +38,22 @@ a{color:#c9a4ff}
 .route i.t{height:16px;margin-top:-3px;background:var(--epic)}
 .route i.t.d{background:#8a4fd0}
 .rlab{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
-.pick{display:grid;gap:8px;margin-top:14px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.hint{margin:0;color:var(--mut);font-size:13px}
-.seg button{min-height:36px;padding:0 10px;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg .cl[aria-pressed=true]{background:var(--cc);border-color:var(--cc);color:#111}
+.pick{margin-top:20px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+.frow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.frow:first-child{border-top:0}
+.flab{color:var(--mut);font-size:13px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.hint{margin:0;padding:0 0 10px;color:var(--mut);font-size:13px}
+.seg button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;font-size:14px;font-weight:600;border-radius:999px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.seg button.sin{padding-left:14px}
+.seg button img{width:30px;height:30px;border-radius:50%;border:1px solid #0006;flex:none}
+.seg button:hover{border-color:var(--mut)}
+.seg button[aria-pressed=true]{background:color-mix(in srgb,var(--cc,#efeaf8) 22%,var(--panel2));border-color:var(--cc,#efeaf8);color:var(--cc,var(--ink));box-shadow:0 0 0 1px var(--cc,#efeaf8) inset}
+.seg .casa{border-radius:10px;padding:6px 12px 6px 6px;text-align:left;line-height:1.2}
+.seg .casa img{border-radius:6px}
+.seg .casa small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.seg .casa[aria-pressed=true] small{color:var(--ink)}
+@media(max-width:600px){.frow{grid-template-columns:minmax(0,1fr);gap:6px}.seg button{font-size:13px;min-height:36px}.seg button img{width:26px;height:26px}}
 .doll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
 .stage.done{border-color:#5fd39a88}
@@ -122,7 +132,6 @@ th{color:var(--mut);font-weight:600}
     <div>
       <h1>Ruta del T0.5</h1>
       <p class="lead">La cadena entera, en orden: qué hacer en cada paso y qué objetos te pide. La cadena es la misma para todas las clases: solo cambian las piezas. Marca cada paso al acabarlo; se guarda en este navegador.</p>
-      <div class="pick" id="pick"></div>
     </div>
     <div class="figs">
       <div class="fig"><b id="fStep">10 / 29</b><span>paso en el que vas</span></div>
@@ -131,6 +140,7 @@ th{color:var(--mut);font-weight:600}
       <div class="fig"><b class="g" id="fAh">0 o</b><span>en subasta, lo que falta</span></div>
     </div>
   </div>
+  <div class="pick" id="pick"></div>
   <div class="route" id="route" aria-label="Pasos de la cadena"></div>
   <div class="rlab"><span>Paso 1</span><span>Las barras moradas son las entregas</span><span>Paso 29</span></div>
   <div class="doll" id="doll"></div>
@@ -210,9 +220,19 @@ const precioHtml = (it, n, t) => { if (!t) return ""; const p = pr(it); if (p) r
 const chip = ([k, n, t]) => { const it = ITEMS[k]; const g = TAG[t || "q"]; return `<span class="it">${ic(k)}<span><span class="x">${n > 1 ? n + " × " : ""}</span>${esc(it.es)}${g[1] ? `<span class="tag ${g[0]}">${g[1]}</span>` : ""}<em>${esc(it.en)}</em></span>${precioHtml(it, n, t)}</span>`; };
 const STAGES = [[1, "Etapa 1", "An Earnest Proposition", ["muñecas"]], [8, "Etapa 2", "Just Compensation", ["cintura", "manos"]], [17, "Etapa 3", "Anthion's Parting Words", ["pies", "piernas", "hombros"]], [29, "Etapa 4", "Saving the Best for Last", ["cabeza", "pecho"]]];
 const cur = () => { for (const s of STEPS) if (!done.has(s.n)) return s.n; return 0; };
+const CLIC = { mago: "classicon_mage", sacerdote: "classicon_priest", brujo: "classicon_warlock", picaro: "classicon_rogue", druida: "classicon_druid", cazador: "classicon_hunter", chaman: "classicon_shaman", paladin: "classicon_paladin", guerrero: "classicon_warrior" };
+const ROLIC = { "Tanque": "inv_shield_06", "Sanación": "spell_holy_flashheal", "Daño mágico": "spell_fire_flamebolt", "Daño físico": "ability_meleedamage", "Cuerpo a cuerpo con hechizos": "spell_holy_crusaderstrike" };
+const ui = n => `<img src="icons/ui/${n}.jpg" alt="" width="30" height="30">`;
+const fila = (lab, html) => `<div class="frow"><span class="flab">${lab}</span><div class="seg" role="group" aria-label="${lab}">${html}</div></div>`;
 function picker() {
-  const C = CLASES[cls];
-  document.getElementById("pick").innerHTML = `<div class="seg" role="group" aria-label="Clase">${Object.entries(CLASES).map(([id, c]) => `<button type="button" class="cl" style="--cc:${c.color}" data-cls="${id}" aria-pressed="${id === cls}">${esc(c.es)}</button>`).join("")}</div>${C.roles.length > 1 ? `<div class="seg" role="group" aria-label="Rol">${C.roles.map((r, i) => `<button type="button" data-role="${i}" aria-pressed="${i === role}">${esc(r.es)}</button>`).join("")}</div>` : ""}<div class="seg" role="group" aria-label="Facción"><button type="button" data-fac="a" aria-pressed="${fac === "a"}">Alianza</button><button type="button" data-fac="h" aria-pressed="${fac === "h"}">Horda</button></div><div class="seg" role="group" aria-label="Modalidad">${PRECIOS.modalidades.map((m, i) => `<button type="button" data-modo="${i}" aria-pressed="${i === modo}">${esc(m)}</button>`).join("")}</div><div class="seg" role="group" aria-label="Casa de subastas">${casasDe(fac).map((x, i) => { const tl = x.items[14342]; return `<button type="button" data-casa="${x.id}" aria-pressed="${x.id === CASA().id}" title="${x.lotes.toLocaleString("es-ES")} subastas">${x.b === "n" ? `Aguasnegras ${i + 1 - casasDe(fac).filter(y => y.b !== "n").length}` : `Casa ${i + 1} · ${x.lotes > 100000 ? "reino grande" : "reino pequeño"}`}${tl ? ` · Tela lunar ${oro(tl[0])}` : ""}</button>`; }).join("")}</div><p class="hint">Blizzard no dice qué casa es la de cada reino: elige la que tenga el precio de la Tela lunar que ves en tu juego. Hoy las cuatro modalidades comparten las mismas casas.</p>`;
+  const C = CLASES[cls], cs = casasDe(fac), nf = cs.filter(y => y.b !== "n").length;
+  document.getElementById("pick").innerHTML =
+    fila("Clase", Object.entries(CLASES).map(([id, c]) => `<button type="button" style="--cc:${c.color}" data-cls="${id}" aria-pressed="${id === cls}">${ui(CLIC[id])}${esc(c.es)}</button>`).join("")) +
+    (C.roles.length > 1 ? fila("Rol", C.roles.map((r, i) => `<button type="button" style="--cc:${C.color}" data-role="${i}" aria-pressed="${i === role}">${ui(ROLIC[r.es] || "ability_dualwield")}${esc(r.es)}</button>`).join("")) : "") +
+    fila("Facción", `<button type="button" style="--cc:#4a90ff" data-fac="a" aria-pressed="${fac === "a"}">${ui("achievement_pvp_a_01")}Alianza</button><button type="button" style="--cc:#ff4a4a" data-fac="h" aria-pressed="${fac === "h"}">${ui("achievement_pvp_h_01")}Horda</button>`) +
+    fila("Modalidad", PRECIOS.modalidades.map((m, i) => `<button type="button" class="sin" data-modo="${i}" aria-pressed="${i === modo}">${esc(m)}</button>`).join("")) +
+    fila("Casa de subastas", cs.map((x, i) => { const tl = x.items[14342], n = x.b === "n"; return `<button type="button" class="casa" style="--cc:${n ? "#f0c95c" : fac === "a" ? "#4a90ff" : "#ff4a4a"}" data-casa="${x.id}" aria-pressed="${x.id === CASA().id}" title="${x.lotes.toLocaleString("es-ES")} subastas">${ui(n ? "inv_misc_coin_02" : fac === "a" ? "achievement_pvp_a_01" : "achievement_pvp_h_01")}<span>${n ? `Aguasnegras ${i + 1 - nf}` : `Casa ${i + 1}`}<small>${n ? "neutral" : x.lotes > 100000 ? "reino grande" : "reino pequeño"}${tl ? ` · Tela lunar ${oro(tl[0])}` : ""}</small></span></button>`; }).join("")) +
+    `<p class="hint">Blizzard no dice qué casa es la de cada reino: elige la que tenga el precio de la Tela lunar que ves en tu juego. Hoy las cuatro modalidades comparten las mismas casas.</p>`;
 }
 function render() {
   picker();
