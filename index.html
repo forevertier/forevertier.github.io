@@ -98,7 +98,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .tag.buy{background:#f0c95c26;color:var(--gold)}.tag.farm{background:#5fd39a22;color:var(--ok)}.tag.t0{background:#3b8cff26;color:#8fbcff}
 .gold{color:var(--gold);font-weight:700;white-space:nowrap}
 .pr{display:block;color:var(--gold);font-size:12px;white-space:nowrap}
-.px{margin-left:auto;padding-left:10px;border-left:1px solid var(--line);text-align:right;line-height:1.15}
+.it>span:not(.px){flex:1 1 auto}
+.px{flex:none;margin-left:auto;padding-left:10px;border-left:1px solid var(--line);text-align:right;line-height:1.15}
 .px b{display:block;color:var(--gold);font-size:16px;white-space:nowrap}
 .px small{display:block;color:var(--mut);font-size:12px;white-space:nowrap}
 .px.no b{color:var(--mut);font-size:13px;font-weight:600}
@@ -124,6 +125,7 @@ th{color:var(--mut);font-weight:600}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}aside{position:static}.doll{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.doll{grid-template-columns:minmax(0,1fr)}.route{gap:2px}}
 @media(prefers-reduced-motion:no-preference){.step,.stage{transition:background .3s,border-color .3s}}
+@media(max-width:600px){.items{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.it{width:100%;padding-right:12px}.step{grid-template-columns:34px minmax(0,1fr);gap:8px}.step input{margin:7px 0}.px b{font-size:15px}}
 </style>
 </head>
 <body>
