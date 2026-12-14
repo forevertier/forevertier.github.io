@@ -1,4 +1,4 @@
-# Ruta del T0.5 (WoW Forever)
+# Forever Tier: ruta del T0.5 (WoW Forever)
 
 Página con la cadena de misiones del conjunto T0.5 (Dungeon Set 2) de WoW Forever, en orden, para cualquier clase, rol y facción, con lo que pide cada paso y su precio en la casa de subastas.
 

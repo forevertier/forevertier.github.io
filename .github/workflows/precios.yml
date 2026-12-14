@@ -1,0 +1,28 @@
+name: Precios de subasta
+on:
+  schedule:
+    - cron: '20 * * * *'   # cada hora (Blizzard publica hacia el minuto 3)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: precios
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/precios.mjs
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+      - name: Guardar si han cambiado
+        run: |
+          if git diff --quiet precios.json; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add precios.json
+          git commit -m "Precios de subasta"
+          git push
