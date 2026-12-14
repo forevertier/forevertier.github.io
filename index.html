@@ -126,6 +126,20 @@ th{color:var(--mut);font-weight:600}
 @media(max-width:520px){.doll{grid-template-columns:minmax(0,1fr)}.route{gap:2px}}
 @media(prefers-reduced-motion:no-preference){.step,.stage{transition:background .3s,border-color .3s}}
 @media(max-width:600px){.items{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.it{width:100%;padding-right:12px}.step{grid-template-columns:34px minmax(0,1fr);gap:8px}.step input{margin:7px 0}.px b{font-size:15px}}
+.prep{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.prep li{position:relative;padding-left:16px;line-height:1.45}
+.prep li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+@media(max-width:600px){
+.band table,.band tbody,.band tr,.band td{display:block;width:100%}
+.band thead{display:none}
+.band tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--panel)}
+.band td{border:0;padding:2px 0}
+.band td:first-child{font-weight:700;padding-bottom:6px}
+.band td:first-child em{font-weight:400}
+.band td[data-l]{font-size:13px;color:var(--ink)}
+.band td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}
+.band .scroll{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -167,11 +181,11 @@ th{color:var(--mut);font-weight:600}
     <div class="box">
       <h3>Antes de la parte 3</h3>
       <p>Lo que más tarda: empieza ya.</p>
-      <div class="list">
-        <div class="row">Alba Argenta en <b>Honorable</b> (para el Brazal Sagrado)</div>
-        <div class="row">Llave de La Masacre (Crescent Key) en el grupo</div>
-        <div class="row">Sello de Ascensión para la Cumbre de Roca Negra superior</div>
-      </div>
+      <ul class="prep">
+        <li>Alba Argenta en <b>Honorable</b> (para el Brazal Sagrado)</li>
+        <li>Llave de La Masacre (Crescent Key) en el grupo</li>
+        <li>Sello de Ascensión para la Cumbre de Roca Negra superior</li>
+      </ul>
     </div>
   </aside>
 </div></section>
@@ -182,10 +196,10 @@ th{color:var(--mut);font-weight:600}
   <div class="main" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
     <div class="scroll"><table id="relics"><thead><tr><th>Reliquia</th><th>Dónde</th><th>De qué</th></tr></thead><tbody></tbody></table></div>
     <div class="scroll"><table><thead><tr><th>Jefe invocado</th><th>Mazmorra</th><th>Dónde encender el blandón</th></tr></thead><tbody>
-      <tr><td>Mor Grayhoof</td><td>Cumbre de Roca Negra inferior</td><td>Sala de War Master Voone</td></tr>
-      <tr><td>Isalien</td><td>La Masacre Este</td><td>Sala de Alzzin the Wildshaper</td></tr>
-      <tr><td>Jarien y Sothos</td><td>Stratholme, lado Escarlata</td><td>Sala de Balnazzar</td></tr>
-      <tr><td>Kormok</td><td>Scholomance</td><td>Sala de Ras Frostwhisper</td></tr>
+      <tr><td>Mor Grayhoof</td><td data-l="Mazmorra">Cumbre de Roca Negra inferior</td><td data-l="Dónde encender el blandón">Sala de War Master Voone</td></tr>
+      <tr><td>Isalien</td><td data-l="Mazmorra">La Masacre Este</td><td data-l="Dónde encender el blandón">Sala de Alzzin the Wildshaper</td></tr>
+      <tr><td>Jarien y Sothos</td><td data-l="Mazmorra">Stratholme, lado Escarlata</td><td data-l="Dónde encender el blandón">Sala de Balnazzar</td></tr>
+      <tr><td>Kormok</td><td data-l="Mazmorra">Scholomance</td><td data-l="Dónde encender el blandón">Sala de Ras Frostwhisper</td></tr>
     </tbody></table></div>
   </div>
 </div></section>
@@ -267,7 +281,7 @@ document.getElementById("route").addEventListener("click", e => { const n = e.ta
 document.getElementById("bHide").addEventListener("click", () => { hide = !hide; save(); render(); });
 let armed = false;
 document.getElementById("bReset").addEventListener("click", e => { if (!armed) { armed = true; e.target.textContent = "Pulsa otra vez para borrar"; setTimeout(() => { armed = false; render(); }, 3000); return; } armed = false; done = new Set(); save(); render(); });
-document.querySelector("#relics tbody").innerHTML = RELICS.map(([k, w, f]) => `<tr><td><span class="row">${ic(k)}<span>${esc(ITEMS[k].es)}<br><em style="color:var(--mut);font-style:normal;font-size:12px">${esc(ITEMS[k].en)}</em></span></span></td><td>${esc(w)}</td><td>${esc(f)}</td></tr>`).join("");
+document.querySelector("#relics tbody").innerHTML = RELICS.map(([k, w, f]) => `<tr><td><span class="row">${ic(k)}<span>${esc(ITEMS[k].es)}<br><em style="color:var(--mut);font-style:normal;font-size:12px">${esc(ITEMS[k].en)}</em></span></span></td><td data-l="Dónde">${esc(w)}</td><td data-l="De qué">${esc(f)}</td></tr>`).join("");
 document.getElementById("pick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.cls) { cls = b.dataset.cls; role = 0; } if (b.dataset.role) role = +b.dataset.role; if (b.dataset.fac) { fac = b.dataset.fac; casa = 0; } if (b.dataset.modo) modo = +b.dataset.modo; if (b.dataset.casa) casa = +b.dataset.casa; save(); render(); });
 render();
 let dbRef = null;
