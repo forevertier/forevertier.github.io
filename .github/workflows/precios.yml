@@ -1,7 +1,9 @@
 name: Precios de subasta
 on:
   schedule:
-    - cron: '20 * * * *'   # cada hora (Blizzard publica hacia el minuto 3)
+    # Blizzard publica cada hora hacia el minuto 3. GitHub se salta muchas ejecuciones programadas,
+    # así que se pide varias veces por hora: si no hay precios nuevos, no guarda nada.
+    - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
 permissions:
   contents: write

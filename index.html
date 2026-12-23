@@ -209,7 +209,7 @@ th{color:var(--mut);font-weight:600}
 </div></section>
 
 <section class="band"><div class="wrap foot">
-  <p>Fuente: guía de la cadena del T0.5 de WoW Forever de <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-tier-0-5-questline/">Conquest Capped</a> (27 nov 2026). Nombres en español: API de Blizzard y Wowhead Forever; las misiones van en inglés. Precios: API oficial de subastas de Blizzard, que la página recoge cada hora. Iconos del juego. Al acabar: <i>Brazier of Invocation</i> (vuelve a invocar a estos jefes) y 1 punto de legado.</p>
+  <p>Fuente: guía de la cadena del T0.5 de WoW Forever de <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-tier-0-5-questline/">Conquest Capped</a> (27 nov 2026). Nombres en español: API de Blizzard y Wowhead Forever; las misiones van en inglés. Precios: API oficial de subastas de Blizzard, que la página recoge varias veces al día. Iconos del juego. Al acabar: <i>Brazier of Invocation</i> (vuelve a invocar a estos jefes) y 1 punto de legado.</p>
 </div></section>
 
 <script>
@@ -305,7 +305,7 @@ const aplicar = snap => {
     if (i >= 0) { if (new Date(c.mod) >= new Date(PRECIOS.casas[i].mod)) PRECIOS.casas[i] = c; } else PRECIOS.casas.push(c);
     n++; if (c.mod > ult) ult = c.mod;
   }
-  if (n) vivo.textContent = "Precios al día: Blizzard los publica cada hora y la página los recoge sola. Última subida: " + new Date(ult).toLocaleString("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + ".";
+  if (n) vivo.textContent = "Precios al día: la página los recoge sola varias veces al día. Última subida: " + new Date(ult).toLocaleString("es-ES", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + ".";
   render();
 };
 const MODO = "web";
