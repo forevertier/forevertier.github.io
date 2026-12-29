@@ -36,7 +36,7 @@ async function casa(c) {
   }
   return { id: c.id, b: bando(c.name), lotes, mod: new Date(mod).toISOString(), items };
 }
-const antes = fs.existsSync('precios.json') ? fs.readFileSync('precios.json', 'utf8') : '';
+const antes = fs.existsSync('t05/precios.json') ? fs.readFileSync('t05/precios.json', 'utf8') : '';
 const previas = antes ? JSON.parse(antes).casas : [];
 // Si una casa sigue fallando, se queda con sus precios de antes y las demás se actualizan.
 let fallos = 0;
@@ -47,4 +47,4 @@ if (fallos === casas.length) throw new Error('No contestó ninguna casa de subas
 const out = { casas: res.filter((x) => x && x.lotes > 0) };
 const nuevo = JSON.stringify(out);
 if (antes === nuevo) console.log('Sin cambios');
-else { fs.writeFileSync('precios.json', nuevo); console.log('Actualizado:', out.casas.length, 'casas; Blizzard publicó', out.casas.map((x) => x.mod).sort().pop()); }
+else { fs.writeFileSync('t05/precios.json', nuevo); console.log('Actualizado:', out.casas.length, 'casas; Blizzard publicó', out.casas.map((x) => x.mod).sort().pop()); }
