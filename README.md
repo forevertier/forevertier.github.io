@@ -6,6 +6,7 @@ Web no oficial de World of Warcraft: Forever. Se publica sola con GitHub Pages e
 - `planificador/`: colocar a la banda sobre la sala de cada jefe, paso a paso, y compartirlo con un enlace. El plan va dentro del enlace: no se guarda en ningún servidor.
 - `repeticion/`: abrir el registro de combate del juego y volver a ver la pelea en su sala. El archivo lo lee el navegador: no se envía a ninguna parte. El ejemplo que trae es inventado.
 - `t05/`: la ruta del conjunto T0.5 (Dungeon Set 2), en orden, con lo que cuesta en la subasta.
+- `voz/`: la explicación de cada jefe, grabada. Es una voz de ordenador ([Supertonic 3](https://huggingface.co/Supertone/supertonic-3), de Supertone Inc., licencia OpenRAIL-M), no la de una persona.
 - `acerca/`: de quién es cada cosa y de dónde sale cada dato.
 
 Los tres diseños (Mapa, Ficha y Tiempo) y los dos idiomas van en la misma página y se cambian arriba. `en/` y las direcciones antiguas solo llevan a la de ahora.
