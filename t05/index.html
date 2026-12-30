@@ -9,7 +9,9 @@ if(m==='0'||(!m&&matchMedia('(prefers-reduced-motion:reduce)').matches))D.quieto
 var e=/^\?(en|es)\b/.exec(q);if(e){i=e[1];try{localStorage.setItem('idioma',i)}catch(x){}history.replaceState(null,'',location.pathname+location.hash)}
 if(/^\/raids\/[a-z0-9]+\/$/.test(camino)&&/^[a-z]+$/.test(h)&&!/^(equipo|botin|videos)$/.test(h))location.replace(camino+h+'/')
 if(!i)i=/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent)||/^(es|ca|gl|eu)/i.test(navigator.language)?'es':'en'
-D.quiere=soloEs?'es':i})()
+D.quiere=soloEs?'es':i
+// El fundido entre páginas puede cortarse si se va deprisa: no es un fallo
+for(var y of['pageswap','pagereveal'])addEventListener(y,function(x){var v=x.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){})}})})()
 })();</script><style>@layer comun{.t05-caja{
 
 
@@ -327,4 +329,4 @@ if (MODO === "web") { leerWeb(); setInterval(leerWeb, 15 * 60000); } else (async
   } catch (e) {}
 })();
 }
-</script><footer class="pie"><p class="firma"><svg class="logo" viewBox="0 3 119 33" height="22" width="79.33333333333333" role="img" aria-label="wowf"><g fill="none" stroke="currentColor" stroke-width="5.2"><g stroke-linejoin="bevel"><path d="M3 11.5 10.2 31.5 17.4 14 24.6 31.5 31.8 11.5"></path><path d="M66.9 11.5 74.1 31.5 81.3 14 88.5 31.5 95.7 11.5"></path></g><path d="M115.1 5.6h-3c-3.6 0-5.4 1.9-5.4 5.6v23.3M100.5 15.4h13"></path><path d="M57.51 21.75A9 9 0 1 1 49.85 14.09"></path></g><path d="M48.6 23 53.39 8.26A15.5 15.5 0 0 1 63.34 18.21z" fill="var(--logo,#ffc22e)"></path></svg><b>by Shadow</b></p><p>© 2026 Shadow. Página no oficial, hecha por un jugador. World of Warcraft, sus nombres y sus imágenes son de Blizzard Entertainment.</p><a href="/acerca/">Acerca de y fuentes</a></footer></body></html><script type="module">document.querySelectorAll(`nav [aria-current]`).forEach(e=>{let t=e.parentElement;t.scrollLeft=e.offsetLeft-t.offsetLeft-t.clientWidth/2+e.offsetWidth/2,t.scrollTop=e.offsetTop-t.offsetTop-t.clientHeight/2+e.offsetHeight/2});</script>
+</script><footer class="pie"><p class="firma"><svg class="logo" viewBox="0 3 119 33" height="22" width="79.33333333333333" role="img" aria-label="wowf"><g fill="none" stroke="currentColor" stroke-width="5.2"><g stroke-linejoin="bevel"><path d="M3 11.5 10.2 31.5 17.4 14 24.6 31.5 31.8 11.5"></path><path d="M66.9 11.5 74.1 31.5 81.3 14 88.5 31.5 95.7 11.5"></path></g><path d="M115.1 5.6h-3c-3.6 0-5.4 1.9-5.4 5.6v23.3M100.5 15.4h13"></path><path d="M57.51 21.75A9 9 0 1 1 49.85 14.09"></path></g><path d="M48.6 23 53.39 8.26A15.5 15.5 0 0 1 63.34 18.21z" fill="var(--logo,#ffc22e)"></path></svg><b>by Shadow</b></p><p>© 2026 Shadow. Página no oficial, hecha por un jugador. World of Warcraft, sus nombres y sus imágenes son de Blizzard Entertainment.</p><a href="/acerca/">Acerca de y fuentes</a></footer></body></html><script type="module">var e=()=>document.querySelectorAll(`nav [aria-current]`).forEach(e=>{let t=e.parentElement;t.scrollLeft=e.offsetLeft-t.offsetLeft-t.clientWidth/2+e.offsetWidth/2,t.scrollTop=e.offsetTop-t.offsetTop-t.clientHeight/2+e.offsetHeight/2});e(),document.fonts.ready.then(e),document.addEventListener(`diseno`,()=>document.fonts.ready.then(e));</script>
