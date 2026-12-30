@@ -1,10 +1,13 @@
-# Portada y ruta del T0.5 (WoW Forever)
+# wowf.es
 
-Página con la cadena de misiones del conjunto T0.5 (Dungeon Set 2) de WoW Forever, en orden, para cualquier clase, rol y facción, con lo que pide cada paso y su precio en la casa de subastas.
+Web no oficial de World of Warcraft: Forever. Se publica sola con GitHub Pages en https://wowf.es/
 
-- `index.html`: portada con el menú. Las raids están en el repositorio `raids`.
-- `t05/index.html`: la ruta del T0.5 (iconos en `t05/icons/`).
-- `t05/precios.json`: precios de subasta. Lo actualiza varias veces al día la tarea `.github/workflows/precios.yml` con `scripts/precios.mjs`, desde la API oficial de Blizzard.
-- Para que funcione la tarea, el repositorio necesita los secretos `BLIZZARD_CLIENT_ID` y `BLIZZARD_CLIENT_SECRET` (un cliente de https://develop.battle.net/).
+- `raids/`: las raids, jefe a jefe. La pelea simulada sobre su sala, los pasos por papeles, varias maneras de hacerlo, botín y PDF.
+- `planificador/`: colocar a la banda sobre la sala de cada jefe, paso a paso, y compartirlo con un enlace. El plan va dentro del enlace: no se guarda en ningún servidor.
+- `t05/`: la ruta del conjunto T0.5 (Dungeon Set 2), en orden, con lo que cuesta en la subasta.
+- `ficha/`, `mapa/` y `tiempo/`: tres diseños de prueba con los mismos datos. Los buscadores no los guardan.
+- `en/`: lo mismo en inglés.
 
-Fuente de la ruta: guía de Conquest Capped (27 nov 2026). Nombres: API de Blizzard y Wowhead Forever.
+Todo está ya construido (con Astro): aquí no se edita a mano, se sustituye entero. Lo único que cambia solo es `t05/precios.json`: los precios de subasta, desde la API oficial de Blizzard, con la tarea `.github/workflows/precios.yml` y `scripts/precios.mjs`. Para eso el repositorio necesita los secretos `BLIZZARD_CLIENT_ID` y `BLIZZARD_CLIENT_SECRET` (un cliente de https://develop.battle.net/).
+
+Las fuentes de cada cosa, con su fecha, están en su página. World of Warcraft y sus imágenes son de Blizzard Entertainment.
