@@ -1,0 +1,1 @@
+var e=document.documentElement,t=()=>`quieto`in e.dataset,n=t=>{t?delete e.dataset.quieto:e.dataset.quieto=``;try{localStorage.setItem(`mover`,t?`1`:`0`)}catch{}};export{t as n,n as t};

@@ -1,0 +1,1 @@
+@layer comun{html[data-papel=tanque] [data-para]:not([data-para~=tanque]),html[data-papel=sana] [data-para]:not([data-para~=sana]),html[data-papel=melee] [data-para]:not([data-para~=melee]),html[data-papel=lejos] [data-para]:not([data-para~=lejos]){display:none}}
